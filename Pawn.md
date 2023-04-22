@@ -25,6 +25,7 @@ For a page about the Pawn class functions added by the mod loader, see [Pawn](ht
     * [GetLeader](#GetLeader)
     * [GetMaxBaseHealth](#GetMaxBaseHealth)
     * [GetMaxHealth](#GetMaxHealth)
+    * [GetMutation](#GetMutation)
     * [GetOwner](#GetOwner)
     * [GetPoweredWeaponTypes](#GetPoweredWeaponTypes)
 	    - Orig func moved -> [GetPoweredWeaponsVanilla](https://github.com/itb-community/ITB-ModLoader/wiki/Pawn#GetPoweredWeapons)
@@ -44,6 +45,7 @@ For a page about the Pawn class functions added by the mod loader, see [Pawn](ht
     * [IsMinor](#IsMinor)
     * [IsMissionCritical](#IsMissionCritical)
     * [IsMovementSpent](#IsMovementSpent)
+    * [IsMutation](#IsMutation)
     * [IsNeutral](#IsNeutral)
     * [IsPushable](#IsPushable)
     * [IsSpaceColor](#IsSpaceColor)
@@ -298,6 +300,12 @@ LOGF("Pawn %s has %s max health",
 	pawn:GetMaxHealth()
 )
 ```
+
+&nbsp;
+
+## `GetMutation`
+
+Overrides the modloader's `Pawn:GetMutation` function (see [wiki](https://github.com/itb-community/ITB-ModLoader/wiki/Pawn#getmutation)) using memedit to check the mutation value, rather than checking the board for present psions.
 
 &nbsp;
 
@@ -596,6 +604,12 @@ LOGF("Pawn %s has spent its movement is %s",
 	tostring(pawn:IsMovementSpent()),
 )
 ```
+
+&nbsp;
+
+## `IsMutation`
+
+Overrides the modloader's `Pawn:IsMutation` function (see [wiki](https://github.com/itb-community/ITB-ModLoader/wiki/Pawn#ismutation)) using memedit to check the mutation value being compared, rather than checking the board for present psions.
 
 &nbsp;
 
