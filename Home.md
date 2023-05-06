@@ -6,3 +6,4 @@
 * Added functions
     * [[Pawn]]
     * [[Board]]
+    * [[SpaceDamage]]
