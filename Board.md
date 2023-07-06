@@ -10,13 +10,17 @@ This page describes functions of `Board` that have been added or changed as part
 * [Board](#Board)
     * [GetFireType](#GetFireType)
     * [GetHighlighted](#GetHighlighted)
+    * [GetAttackOrder](#GetAttackOrder)
     * [GetMaxHealth](#GetMaxHealth)
+    * [GetRubbleType](#GetRubbleType)
     * [GetTerrainIcon](#GetTerrainIcon)
     * [GetUniqueBuilding](#GetUniqueBuilding)
     * [IsForest](#IsForest)
     * [IsForestFire](#IsForestFire)
     * [IsHighlighted](#IsHighlighted)
     * [IsShield](#IsShield)
+    * [RemoveItem](#RemoveItem)
+    * [SetRubbleType](#SetRubbleType)
     * [SetAcid](#SetAcid)
     * [SetFrozen](#SetFrozen)
     * [SetShield](#SetShield)
@@ -77,6 +81,30 @@ end
 
 &nbsp;
 
+## `GetAttackOrder`
+
+- `number` &nbsp; `Board:GetAttackOrder()`
+
+&nbsp;
+After pressing end turn, the game goes through a few phases; fire -> lightning -> etc -> enemy attacks -> enemy spawns. This function returns an integer from 0-6 indicating some of these phases. It can not identify when the enemy carry out attacks or spawn. It will stay at its idle state 6 during that time.
+
+| Constant | Integer | Notes |
+|-|-|-|
+| ATTACK_ORDER_START | 0 | unknown if this index have any more specific meaning |
+| ATTACK_ORDER_FIRE | 1 |
+| ATTACK_ORDER_LIGHTNING | 2 |
+| ATTACK_ORDER_TENTACLES | 3 |
+| ATTACK_ORDER_REGENERATION | 4 |
+| ATTACK_ORDER_TECHNICIAN | 5 | unconfirmed, but the best guess so far |
+| ATTACK_ORDER_IDLE | 6 | The idle value until next end turn |
+
+Example:
+```lua
+LOG("Current Attack Order =", Board:GetAttackOrder()) 
+```
+
+&nbsp;
+
 ## `GetMaxHealth`
 
 - `number` &nbsp; `Board:GetMaxHealth(loc)`
@@ -94,6 +122,33 @@ local loc = Point(0,0)
 LOGF("Tile %s has %s maximum health",
 	loc:GetString(),
 	Board:GetMaxHealth(loc)
+)
+```
+
+&nbsp;
+
+## `GetRubbleType`
+
+- `int` &nbsp; `Board:GetRubbleType(loc)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `loc` | Point | The location of the board tile we want to check |
+
+&nbsp;
+Returns an integer indicating what kind of rubble type a tile has. It can be either mountain rubble or building rubble.
+
+| Constant | Integer |
+|----------|---------|
+| RUBBLE_MOUNTAIN | 0 |
+| RUBBLE_BUILDING | 1 |
+
+Example:
+```lua
+local loc = Point(0,0) 
+LOGF("The rubble type of tile %s is %s", 
+	loc:GetString(), 
+	Board:GetRubbleType(loc) 
 )
 ```
 
@@ -219,6 +274,52 @@ LOGF("Tile %s is shielded is %s",
 	loc:GetString(),
 	Board:IsShield(loc)
 )
+```
+
+&nbsp;
+
+## `RemoveItem`
+
+- `void` &nbsp; `Board:RemoveItem(loc)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `loc` | Point | The location of the board tile we want to remove from |
+
+&nbsp;
+Removes the item (usually a mine) from a tile if it has one; otherwise does nothing.
+
+Example:
+```lua
+local loc = Point(0,0) 
+Board:RemoveItem(loc) 
+```
+
+&nbsp;
+
+## `SetRubbleType`
+
+- `void` &nbsp; `Board:SetRubbleType(loc, rubble_type)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `loc` | Point | The location of the board tile we want to set |
+| `rubble_type` | number | The rubble type we want to set |
+
+&nbsp;
+Sets the rubble type of the specified tile. Changing a tile to mountain or building will also change the rubble type of a tile.
+
+| Constant | Integer |
+|----------|---------|
+| RUBBLE_MOUNTAIN | 0 |
+| RUBBLE_BUILDING | 1 |
+
+Example:
+```lua
+local loc = Point(0,0) 
+Board:SetTerrain(loc, TERRAIN_BUILDING) 
+Board:SetTerrain(loc, TERRAIN_RUBBLE) 
+Board:SetRubbleType(loc, RUBBLE_MOUNTAIN) 
 ```
 
 &nbsp;
