@@ -1,8 +1,7 @@
 This page describes functions of `Board` that have been added or changed as part of memedit.
 
-For a page about the Board class as defined in vanilla version of the game, see [Vanilla Board](https://github.com/itb-community/ITB-ModLoader/wiki/%5BVanilla%5D-Board)
-
-For a page about the Board class functions added by the mod loader, see [Board](https://github.com/itb-community/ITB-ModLoader/wiki/Board).
+- For a page about the `Board` class as defined in vanilla version of the game, see [Vanilla Board](https://github.com/itb-community/ITB-ModLoader/wiki/%5BVanilla%5D-Board)
+- For a page about the `Board` class functions added by the mod loader, see [Board](https://github.com/itb-community/ITB-ModLoader/wiki/Board).
 
 &nbsp;
 
