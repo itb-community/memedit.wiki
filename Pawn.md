@@ -34,6 +34,8 @@ This page describes functions of `Pawn` that have been added or changed as part 
     * [GetWeaponBaseType](#GetWeaponBaseType)
     * [GetWeaponClass](#GetWeaponClass)
     * [GetWeaponCount](#GetWeaponCount)
+    * [GetWeaponLimitedRemaining](#GetWeaponLimitedRemaining)
+    * [GetWeaponLimitedUses](#GetWeaponLimitedUses)
     * [GetWeaponType](#GetWeaponType)
     * [IsBaseWeaponTypeEquipped](#IsBaseWeaponTypeEquipped)
 	    - Orig func moved -> [IsWeaponEquippedVanilla](https://github.com/itb-community/ITB-ModLoader/wiki/Pawn#IsWeaponEquipped)
@@ -79,6 +81,8 @@ This page describes functions of `Pawn` that have been added or changed as part 
     * [SetTeleporter](#SetTeleporter)
     * [SetUndoLoc](#SetUndoLoc)
     * [SetWeaponClass](#SetWeaponClass)
+    * [SetWeaponLimitedRemaining](#SetWeaponLimitedRemaining)
+    * [SetWeaponLimitedUses](#SetWeaponLimitedUses)
 
 &nbsp;
 
@@ -440,6 +444,46 @@ LOGF("Pawn %s has %s weapons",
 	pawn:GetMechName(),
 	pawn:GetWeaponCount(),
 )
+```
+
+&nbsp;
+
+## `GetWeaponLimitedRemaining`
+
+- `number` &nbsp; `Pawn:GetWeaponLimitedRemaining(weapon_index)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `weapon_index` | number | The index of the weapon we want to check. Usually 1 or 2 |
+
+&nbsp;
+Returns the remaining limited uses of the pawn's wepaon in the specified index. Only applicable for limited use weapons.
+
+Example:
+```lua
+local pawn = Board:GetPawn(0) 
+
+LOGF("Pawn's weapon index 1 has %s uses remaining", pawn:GetWeaponLimitedRemaining(1))
+```
+
+&nbsp;
+
+## `GetWeaponLimitedUses`
+
+- `number` &nbsp; `Pawn:GetWeaponLimitedUses(weapon_index)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `weapon_index` | number | The index of the weapon we want to check. Usually 1 or 2 |
+
+&nbsp;
+Returns the max limited uses of the pawn's wepaon in the specified index. Only applicable for limited use weapons.
+
+Example:
+```lua
+local pawn = Board:GetPawn(0) 
+
+LOGF("Pawn's weapon index 1 has %s uses in total", pawn:GetWeaponLimitedUses(1))
 ```
 
 &nbsp;
@@ -1215,6 +1259,46 @@ Example:
 ```lua
 local pawn = Board:GetPawn(0) 
 pawn:SetWeaponClass(1, "Brute")
+```
+
+&nbsp;
+
+## `SetWeaponLimitedRemaining`
+
+- `void` &nbsp; `Pawn:SetWeaponLimitedRemaining(weapon_index, remaining)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `weapon_index` | number | The index of the weapon we want to set. Usually 1 or 2 |
+| `remaining` | number | The number of remaining uses we want to set for the weapon |
+
+&nbsp;
+Changes the remaining limited uses for a weapon to the specified amount.
+
+Example:
+```lua
+local pawn = Board:GetPawn(0) 
+pawn:SetWeaponLimitedRemaining(1, 1) 
+```
+
+&nbsp;
+
+## `SetWeaponLimitedUses`
+
+- `void` &nbsp; `Pawn:SetWeaponLimitedUses(weapon_index, uses)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `weapon_index` | number | The index of the weapon we want to set. Usually 1 or 2 |
+| `uses` | number | The number of total uses we want to set for the weapon |
+
+&nbsp;
+Changes the total limited uses for a weapon to the specified amount.
+
+Example:
+```lua
+local pawn = Board:GetPawn(0) 
+pawn:SetWeaponLimitedUses(1, 1) 
 ```
 
 &nbsp;
