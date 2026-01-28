@@ -12,6 +12,8 @@ This page describes functions of `Board` that have been added or changed as part
     * [GetFireType](#GetFireType)
     * [GetHighlighted](#GetHighlighted)
     * [GetMaxHealth](#GetMaxHealth)
+    * [GetPeopleEvacuated](#GetPeopleEvacuated)
+    * [GetPeoplePopulated](#GetPeoplePopulated)
     * [GetRubbleType](#GetRubbleType)
     * [GetTerrainIcon](#GetTerrainIcon)
     * [GetUniqueBuilding](#GetUniqueBuilding)
@@ -21,9 +23,12 @@ This page describes functions of `Board` that have been added or changed as part
     * [IsShield](#IsShield)
     * [RemoveItem](#RemoveItem)
     * [SetAcid](#SetAcid)
+    * [SetFireType](#SetFireType)
     * [SetFrozen](#SetFrozen)
-    * [SetShield](#SetShield)
+    * [SetPeopleEvacuated](#SetPeopleEvacuated)
+    * [SetPeoplePopulated](#SetPeoplePopulated)
     * [SetRubbleType](#SetRubbleType)
+    * [SetShield](#SetShield)
     * [SetUniqueBuilding](#SetUniqueBuilding)
 
 &nbsp;
@@ -67,7 +72,7 @@ LOG("Current Attack Order =", Board:GetAttackOrder())
 &nbsp;
 Returns the integer for the fire type on the specified tile.
 
-| Terrain | Health |
+| Constant | Integer |
 | ------- | ------ |
 | FIRE_TYPE_NONE | 0 |
 | FIRE_TYPE_NORMAL_FIRE | 1 |
@@ -123,6 +128,58 @@ LOGF("Tile %s has %s maximum health",
 	loc:GetString(),
 	Board:GetMaxHealth(loc)
 )
+```
+
+&nbsp;
+
+## `GetPeopleEvacuated`
+
+- `number` &nbsp; `Board:GetPeopleEvacuated(loc)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `loc` | Point | The location of the board tile we want to check |
+
+Returns the number of people evacuated from the tile. I.e. If the building was evacuated, the number of people that were in the building.
+
+Evacuated people will still count for the mission score even if the building is destroyed.
+
+This can be called on any tile but is only meaningful on buildings. The game seems to ignore people evacuated values for non-building tiles.
+
+Example:
+```lua
+local loc = Point(0,0) 
+if Board:IsTerrain(loc, TERRAIN_BUILDING) then
+	LOGF("Building at %s has %s people evacuated",
+		loc:GetString(),
+		Board:GetPeopleEvacuated(loc)
+	)
+end
+```
+
+&nbsp;
+
+## `GetPeoplePopulated`
+
+- `number` &nbsp; `Board:GetPeoplePopulated(loc)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `loc` | Point | The location of the board tile we want to check |
+
+Returns the number of people populating the tile. I.e. The score associated with a building.
+
+This can be called on any tile but is only meaningful on buildings. The game seems to ignore people populated values for non-building tiles.
+
+Example:
+```lua
+local loc = Point(0,0) 
+if Board:IsTerrain(loc, TERRAIN_BUILDING) then
+	LOGF("Building at %s has %s people",
+		loc:GetString(),
+		Board:GetPeoplePopulated(loc)
+	)
+end
 ```
 
 &nbsp;
@@ -325,6 +382,32 @@ Board:SetAcid(loc, acid, no_animation)
 
 &nbsp;
 
+## `SetFireType`
+
+- `void` &nbsp; `Board:SetFireType(loc, fire_type)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `loc` | Point | The location of the board tile we want to set |
+| `fire_type` | number | The fire type we want to set |
+
+&nbsp;
+Sets the fire type of the specified tile. Changing a tile on fire to a forest will not create a forest fire but instead add the forest ontop of the fire. This function allows for proper setting of forest fires over fires
+
+| Constant | Integer |
+| ------- | ------ |
+| FIRE_TYPE_NONE | 0 |
+| FIRE_TYPE_NORMAL_FIRE | 1 |
+| FIRE_TYPE_FOREST_FIRE | 2 |
+
+Example:
+```lua
+local loc = Point(0,0) 
+Board:SetFireType(loc, FIRE_TYPE_FOREST_FIRE ) 
+```
+
+&nbsp;
+
 ## `SetFrozen`
 
 - `void` &nbsp; `Board:SetFrozen(loc, frozen, no_animation)`
@@ -352,28 +435,52 @@ Board:SetFrozen(loc, frozen, no_animation)
 
 &nbsp;
 
-## `SetShield`
+## `SetPeopleEvacuated`
 
-- `void` &nbsp; `Board:SetShield(loc, shield, no_animation)`
-- `void` &nbsp; `Board:SetShield(loc, shield)`
+- `void` &nbsp; `Board:SetPeopleEvacuated(loc, evacuated)`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `loc` | Point | The location of the board tile we want to change |
-| `shield` | boolean | Whether to shield or remove shield from the tile |
-| `no_animation` | boolean | Whether to skip the shield/unshield animation |
+| `evacuated` | integer | Number of people evacuated from the tile |
 
 &nbsp;
-Shields the specified tile if `shield` is `true`, or unshields it if `false`.
+Sets the number of people evacuated for the tile. I.e. If the building was evacuated, the number of people that were in the building.
 
-If `no_animation` is `true`, sounds and animations are skipped, and the effect is applied immediately.
+Evacuated people will still count for the mission score even if the building is destroyed.
+
+This can be set on any tile but is only meaningful on buildings. The game seems to ignore people evacuated values for non-building tiles.
 
 Example:
 ```lua
 local loc = Point(0,0) 
-local shield = true 
-local no_animation = true 
-Board:SetShield(loc, shield, no_animation)
+if Board:IsTerrain(loc, TERRAIN_BUILDING) then
+	Board:GetPeopleEvacuated(loc, 42)
+end
+```
+
+&nbsp;
+
+## `SetPeoplePopulated`
+
+- `void` &nbsp; `Board:SetPeoplePopulated(loc, evacuated)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `loc` | Point | The location of the board tile we want to change |
+| `population` | integer | Number of people populating the tile |
+
+&nbsp;
+Sets the number of people populating the tile. I.e. The score associated with a building.
+
+This can be called on any tile but is only meaningful on buildings. The game seems to ignore people populated values for non-building tiles.
+
+Example:
+```lua
+local loc = Point(0,0) 
+if Board:IsTerrain(loc, TERRAIN_BUILDING) then
+	Board:SetPeoplePopulated(loc, 42)
+end
 ```
 
 &nbsp;
@@ -401,6 +508,32 @@ local loc = Point(0,0)
 Board:SetTerrain(loc, TERRAIN_BUILDING) 
 Board:SetTerrain(loc, TERRAIN_RUBBLE) 
 Board:SetRubbleType(loc, RUBBLE_MOUNTAIN) 
+```
+
+&nbsp;
+
+## `SetShield`
+
+- `void` &nbsp; `Board:SetShield(loc, shield, no_animation)`
+- `void` &nbsp; `Board:SetShield(loc, shield)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `loc` | Point | The location of the board tile we want to change |
+| `shield` | boolean | Whether to shield or remove shield from the tile |
+| `no_animation` | boolean | Whether to skip the shield/unshield animation |
+
+&nbsp;
+Shields the specified tile if `shield` is `true`, or unshields it if `false`.
+
+If `no_animation` is `true`, sounds and animations are skipped, and the effect is applied immediately.
+
+Example:
+```lua
+local loc = Point(0,0) 
+local shield = true 
+local no_animation = true 
+Board:SetShield(loc, shield, no_animation)
 ```
 
 &nbsp;
